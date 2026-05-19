@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2c2a26">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Super Ager">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="Super Ager 90 dias — Juan Fe">
+  <title>Super Ager · Juan Fe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f6f1e8;
+      --card-cream: #fbf7f0;
+      --charcoal: #2c2a26;
+      --charcoal-soft: #5a544a;
+      --gold: #b08d4e;
+      --gold-dark: #8a6d3c;
+      --sage: #7d9080;
+      --sage-dark: #5c6f60;
+      --divider: #ddd5c7;
+      --rust: #a3553c;
+      --muscle-hl: #c5715a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .serif { font-family: 'Fraunces', Georgia, serif; }
+    .super-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--divider), transparent); margin: 1.5rem 0; }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--charcoal-soft);
+      padding: 0.5rem 0.9rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: inherit;
+      border-radius: 3px;
+    }
+    .tab-btn:hover { color: var(--gold); }
+    .tab-btn.active { color: var(--charcoal); border-color: var(--gold); background: var(--card-cream); }
+    .card { background: var(--card-cream); border: 1px solid var(--divider); border-radius: 4px; padding: 1.25rem; }
+    .card-accent { background: var(--card-cream); border-left: 3px solid var(--gold); padding: 1rem 1.25rem; border-radius: 0 4px 4px 0; }
+    .card-night { background: linear-gradient(180deg, #2c2a26, #1a1916); color: var(--cream); border-radius: 4px; padding: 1.25rem; border: 1px solid var(--gold); }
+    .habit-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--divider); cursor: pointer; user-select: none; }
+    .habit-row:last-child { border-bottom: 0; }
+    .habit-row:hover { background: rgba(176, 141, 78, 0.04); }
+    .checkbox { width: 22px; height: 22px; border: 1.5px solid var(--gold); border-radius: 3px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s ease; }
+    .checkbox.checked { background: var(--gold); }
+    .checkbox-dark { border-color: var(--gold); background: transparent; }
+    .checkbox-dark.checked { background: var(--gold); }
+    .pill { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+    .pill-sage { background: var(--sage); color: white; }
+    .pill-gold { background: var(--gold); color: white; }
+    .pill-rust { background: var(--rust); color: white; }
+    .pill-outline { border: 1px solid var(--divider); color: var(--charcoal-soft); }
+    .pill-outline-dark { border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); }
+    .input { background: var(--cream); border: 1px solid var(--divider); padding: 0.5rem 0.75rem; font-size: 0.9rem; color: var(--charcoal); font-family: 'DM Sans', sans-serif; width: 100%; border-radius: 3px; }
+    .input:focus { outline: none; border-color: var(--gold); }
+    .btn-primary { background: var(--charcoal); color: var(--cream); border: 0; padding: 0.6rem 1.2rem; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; font-weight: 500; font-family: 'DM Sans', sans-serif; border-radius: 3px; }
+    .btn-primary:hover { background: var(--gold-dark); }
+    .btn-ghost { background: transparent; color: var(--charcoal); border: 1px solid var(--divider); padding: 0.4rem 0.8rem; font-size: 0.75rem; cursor: pointer; font-family: 'DM Sans', sans-serif; border-radius: 3px; }
+    .btn-ghost:hover { border-color: var(--gold); }
+    .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+    .progress-track { background: var(--divider); height: 4px; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--sage), var(--gold)); transition: width 0.3s ease; }
+    .calendar-day { aspect-ratio: 1; border: 1px solid var(--divider); background: var(--card-cream); padding: 0.4rem; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.7rem; transition: all 0.15s ease; min-height: 70px; border-radius: 3px; }
+    .calendar-day:hover { border-color: var(--gold); }
+    .calendar-day.selected { border: 2px solid var(--gold); }
+    .calendar-day.today { background: var(--sage); color: white; }
+    .calendar-day.rest { background: rgba(125, 144, 128, 0.1); }
+    .calendar-day.future { opacity: 0.5; }
+    .drop-cap::first-letter { font-family: 'Fraunces', serif; font-size: 3.5rem; line-height: 0.85; float: left; margin: 0.1rem 0.5rem 0 0; color: var(--gold); font-weight: 500; }
+    .dash-stat { background: var(--card-cream); border: 1px solid var(--divider); border-radius: 4px; padding: 1rem; text-align: center; }
+    .dash-stat-num { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 500; line-height: 1; color: var(--charcoal); }
+    .dash-stat-label { font-size: 0.65rem; letter-spacing: 0.15em; color: var(--charcoal-soft); text-transform: uppercase; margin-top: 0.4rem; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel" data-presets="react">
+const { useState, useEffect, useMemo } = React;
+
+// ============================================================
+// CONFIGURATION
+// ============================================================
+
+const PROGRAM_START = new Date(2026, 4, 19); // 19 May 2026, day 1
+const PROGRAM_NAME = 'SUPER AGER';
+const VERSION = 'V10';
+const TOTAL_DAYS = 90;
+
+// ============================================================
+// INLINE ICONS (replacing lucide-react)
+// ============================================================
+
+const Icon = {
+  Check: ({ size = 14, color = 'currentColor' }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+  ),
+  ChevronLeft: ({ size = 14 }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  ),
+  ChevronRight: ({ size = 14 }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  ),
+  ExternalLink: ({ size = 11 }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+      <polyline points="15 3 21 3 21 9"></polyline>
+      <line x1="10" y1="14" x2="21" y2="3"></line>
+    </svg>
+  ),
+};
+
+// ============================================================
+// LOCAL STORAGE LAYER
+// ============================================================
+
+const storage = {
+  get(key) {
+    try {
+      const v = localStorage.getItem(key);
+      return v ? JSON.parse(v) : null;
+    } catch { return null; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  },
+};
+
+// ============================================================
+// HABITS
+// ============================================================
+
+const HABITS = [
+  { id: 'agua_limon', label: 'Agua con limon + sal marina', time: '6:30 am' },
+  { id: 'sol', label: 'Sol matutino 10-15 min', time: '7:00 am' },
+  { id: 'piriforme_am', label: 'Protocolo piriforme manana', time: '7:30 am' },
+  { id: 'licuado', label: 'Licuado verde + colageno 10g', time: '7:30 am' },
+  { id: 'entreno', label: 'Entrenamiento principal del dia', time: 'manana' },
+  { id: 'proteina', label: 'Proteina cada comida (~175g/dia)', time: 'todo el dia' },
+  { id: 'agua_total', label: '2.5L de agua minimo', time: 'todo el dia' },
+  { id: 'suplementos', label: 'Suplementos completos', time: 'segun protocolo' },
+  { id: 'piriforme_pm', label: 'Piriforme tarde y noche', time: '4 pm + 9 pm' },
+  { id: 'cena', label: 'Cena antes de las 8 pm', time: '7:30 pm' },
+  { id: 'night_arms', label: 'Night Arms 15 min', time: '9:00 pm' },
+  { id: 'sin_pantallas', label: 'Sin pantallas despues 9:30 pm', time: '9:30 pm' },
+  { id: 'cama', label: 'Cama antes de 10:30 pm', time: '10:30 pm' },
+];
+
+const PIRIFORME = [
+  { name: 'Estiramiento figura 4 acostado', detail: '45 segundos cada lado, 3 rondas' },
+  { name: 'Pelota de tenis en gluteo', detail: '60 segundos de presion sostenida en punto gatillo' },
+  { name: 'Flossing neural ciatico', detail: '10 repeticiones cada lado, suave' },
+  { name: 'Caminata corta post-protocolo', detail: '3-5 minutos para movilizar tejido' },
+];
+
+// ============================================================
+// NIGHT ARMS — 15 min nightly routine
+// ============================================================
+
+const NIGHT_ARMS = {
+  duration: '15 min',
+  warmup: {
+    label: '1. Calentamiento (1 min)',
+    exercises: [
+      { id: 'na_warm_circles', name: 'Circulos de brazos', detail: '20 segundos' },
+      { id: 'na_warm_hammer', name: 'Hammer curls livianos', detail: '20 segundos' },
+      { id: 'na_warm_tricep', name: 'Estiramiento de triceps', detail: '20 segundos' },
+    ],
+  },
+  supersetA: {
+    label: '2. Superset A — Mass & Strength',
+    note: 'Sin descanso entre A1 y A2. Despues 60s.',
+    exercises: [
+      { id: 'na_hammer', name: 'A1. Hammer Curls', name_en: 'Hammer Curl', detail: '10-12 reps por brazo', weight: '40 lb (20 kg)' },
+      { id: 'na_tricep_ext', name: 'A2. Overhead Tricep Extension', name_en: 'Overhead Tricep Extension', detail: '10-12 reps', weight: '40 lb (20 kg)' },
+    ],
+  },
+  supersetB: {
+    label: '3. Superset B — Shape & Definition',
+    note: 'Lento, controlado, contraccion 1s arriba. Descanso 45s entre B3 y B4.',
+    exercises: [
+      { id: 'na_curl_sup', name: 'B3. Bicep Curl (supinado)', name_en: 'Supinated Dumbbell Curl', detail: '12-15 reps', weight: '12 lb (5.4 kg)' },
+      { id: 'na_kickback', name: 'B4. Tricep Kickback', name_en: 'Tricep Kickback', detail: '12-15 reps por brazo', weight: '12 lb (5.4 kg)' },
+    ],
+  },
+  finisher: {
+    label: '4. Finisher — Max Pump (2 min sin descanso)',
+    note: 'Cero descanso entre los 4 ejercicios. Hasta fallo tecnico, no mas alla.',
+    exercises: [
+      { id: 'na_alt_curls', name: '5. Alternating DB Curls', name_en: 'Alternating Curl', detail: '30s AMRAP', weight: '12 lb' },
+      { id: 'na_pushups', name: '6. Close-grip Push-ups', name_en: 'Close-Grip Push-up', detail: '30s AMRAP', weight: 'peso corporal' },
+      { id: 'na_static_curl', name: '7. Static Curl Hold @ 90 grados', name_en: 'Isometric Curl Hold', detail: '20s isometrico', weight: '12 lb' },
+      { id: 'na_dips', name: '8. Tricep Dips en silla', name_en: 'Chair Tricep Dip', detail: '40s', weight: 'peso corporal' },
+    ],
+  },
+};
+
+// ============================================================
+// EXERCISE LIBRARY (compact for HTML deployment)
+// ============================================================
+
+const EXERCISE_LIBRARY = {
+  press_pecho: { name_es: 'Press de Pecho', name_en: 'Dumbbell Chest Press', muscle: 'Pecho, hombros, triceps', musclewiki: 'https://musclewiki.com/dumbbells/male/chest/dumbbell-bench-press', phases: { 1: { sets: 3, reps: '12', weight: '12 lb por mano', rest: '75 s' }, 2: { sets: 3, reps: '10-12', weight: '16 lb por mano', rest: '60 s' }, 3: { sets: 4, reps: '8-10', weight: '20 kg por mano', rest: '60 s' }, 4: { sets: 4, reps: '6-8', weight: '20 kg + banda', rest: '45 s' } }, cues: 'Escapulas retraidas, codos a 45 grados del torso, baja 2s, sube explosivo.' },
+  remo: { name_es: 'Remo con Mancuerna', name_en: 'One-Arm Dumbbell Row', muscle: 'Espalda media, dorsales, biceps', musclewiki: 'https://musclewiki.com/dumbbells/male/back/dumbbell-bent-over-row', phases: { 1: { sets: 3, reps: '12', weight: '20 kg', rest: '75 s' }, 2: { sets: 3, reps: '10-12', weight: '20 kg', rest: '60 s' }, 3: { sets: 4, reps: '10-12', weight: '20 kg + tempo 3-1-1', rest: '60 s' }, 4: { sets: 4, reps: '8-10', weight: '20 kg + pausa 2s', rest: '45 s' } }, cues: 'Espalda neutra, tira hacia la cadera, aprieta omoplato 1s arriba.' },
+  elev_lateral: { name_es: 'Elevacion Lateral', name_en: 'Lateral Raise', muscle: 'Deltoides medio', musclewiki: 'https://musclewiki.com/dumbbells/male/shoulders/dumbbell-lateral-raise', phases: { 1: { sets: 3, reps: '15', weight: '6 lb', rest: '60 s' }, 2: { sets: 3, reps: '12-15', weight: '12 lb', rest: '45 s' }, 3: { sets: 4, reps: '12', weight: '12 lb + drop set', rest: '45 s' }, 4: { sets: 4, reps: '10-12', weight: '16 lb', rest: '45 s' } }, cues: 'Inclinacion ligera adelante, codos arriba primero, no pases de 90 grados.' },
+  curl_biceps: { name_es: 'Curl de Biceps', name_en: 'Bicep Curl', muscle: 'Biceps, antebrazo', musclewiki: 'https://musclewiki.com/dumbbells/male/biceps/dumbbell-curl', phases: { 1: { sets: 3, reps: '12', weight: '12 lb', rest: '60 s' }, 2: { sets: 3, reps: '10-12', weight: '16 lb', rest: '45 s' }, 3: { sets: 4, reps: '10', weight: '16 lb + supinacion', rest: '45 s' }, 4: { sets: 4, reps: '8-10', weight: '20 kg', rest: '45 s' } }, cues: 'Codos pegados al torso, supina la muneca al subir, baja 2 segundos.' },
+  curl_martillo: { name_es: 'Curl Martillo', name_en: 'Hammer Curl', muscle: 'Biceps braquial, antebrazo', musclewiki: 'https://musclewiki.com/dumbbells/male/biceps/dumbbell-hammer-curl', phases: { 1: { sets: 3, reps: '12', weight: '12 lb', rest: '60 s' }, 2: { sets: 3, reps: '12', weight: '16 lb', rest: '45 s' }, 3: { sets: 4, reps: '10-12', weight: '16 lb', rest: '45 s' }, 4: { sets: 4, reps: '10', weight: '20 kg', rest: '45 s' } }, cues: 'Agarre neutro (palmas enfrentadas), codo fijo, sube alternando.' },
+  sentadilla_goblet: { name_es: 'Sentadilla Goblet', name_en: 'Goblet Squat', muscle: 'Cuadriceps, gluteos, core', musclewiki: 'https://musclewiki.com/dumbbells/male/quadriceps/dumbbell-goblet-squat', phases: { 1: { sets: 3, reps: '15', weight: '20 kg', rest: '75 s' }, 2: { sets: 4, reps: '12', weight: '20 kg', rest: '60 s' }, 3: { sets: 4, reps: '12', weight: '20 kg + pausa 2s', rest: '60 s' }, 4: { sets: 5, reps: '10-12', weight: '20 kg + tempo lento', rest: '45 s' } }, cues: 'Mancuerna al pecho, codos adentro, baja a paralelo o mas, talones firmes.' },
+  swing: { name_es: 'Swing con Mancuerna', name_en: 'Dumbbell Swing', muscle: 'Cadena posterior, gluteos', musclewiki: 'https://musclewiki.com/dumbbells/male/glutes/dumbbell-swing', phases: { 1: { sets: 3, reps: '15', weight: '20 kg', rest: '60 s' }, 2: { sets: 4, reps: '15-20', weight: '20 kg', rest: '45 s' }, 3: { sets: 4, reps: '20', weight: '20 kg', rest: '45 s' }, 4: { sets: 5, reps: '20', weight: '20 kg + tempo', rest: '30 s' } }, cues: 'Bisagra de cadera, no sentadilla. Gluteo dispara. Brazos solo guian.' },
+  rdl: { name_es: 'Peso Muerto Rumano', name_en: 'Romanian Deadlift', muscle: 'Isquios, gluteos, lumbar', musclewiki: 'https://musclewiki.com/dumbbells/male/hamstrings/dumbbell-romanian-deadlift', phases: { 1: { sets: 3, reps: '12', weight: '16 lb x 2', rest: '75 s' }, 2: { sets: 3, reps: '10-12', weight: '20 kg x 2', rest: '60 s' }, 3: { sets: 4, reps: '10', weight: '20 kg + pausa', rest: '60 s' }, 4: { sets: 4, reps: '8-10', weight: '20 kg + tempo 3-1-1', rest: '45 s' } }, cues: 'Rodillas ligeramente flexionadas, empuja cadera atras, mancuernas rozan piernas.' },
+  sentadilla_bulgara: { name_es: 'Sentadilla Bulgara', name_en: 'Bulgarian Split Squat', muscle: 'Cuadriceps, gluteos (unilateral)', musclewiki: 'https://musclewiki.com/dumbbells/male/quadriceps/dumbbell-bulgarian-split-squat', phases: { 1: { sets: 3, reps: '10/pierna', weight: 'peso corporal', rest: '75 s' }, 2: { sets: 3, reps: '10/pierna', weight: '12-16 lb x 2', rest: '60 s' }, 3: { sets: 4, reps: '10/pierna', weight: '16 lb x 2', rest: '60 s' }, 4: { sets: 4, reps: '8-10/pierna', weight: '20 kg x 2', rest: '60 s' } }, cues: 'Pie trasero elevado, torso recto, rodilla delantera no pasa el pie.' },
+  puente_gluteo: { name_es: 'Puente de Gluteo', name_en: 'Glute Bridge', muscle: 'Gluteos, isquios', musclewiki: 'https://musclewiki.com/dumbbells/male/glutes/dumbbell-glute-bridge', phases: { 1: { sets: 3, reps: '15', weight: 'peso corporal', rest: '60 s' }, 2: { sets: 3, reps: '15', weight: '20 kg en cadera', rest: '45 s' }, 3: { sets: 4, reps: '12-15', weight: '20 kg + pausa 2s', rest: '45 s' }, 4: { sets: 4, reps: '12', weight: '20 kg unilateral', rest: '45 s' } }, cues: 'Aprieta gluteos arriba, no arquees lumbar, baja controlado.' },
+  plancha: { name_es: 'Plancha', name_en: 'Forearm Plank', muscle: 'Core, transverso', musclewiki: 'https://musclewiki.com/bodyweight/male/abdominals/forearm-plank', phases: { 1: { sets: 3, reps: '30 s', weight: 'peso corporal', rest: '45 s' }, 2: { sets: 3, reps: '45 s', weight: 'peso corporal', rest: '45 s' }, 3: { sets: 3, reps: '60 s', weight: 'peso corporal o + 5 kg', rest: '30 s' }, 4: { sets: 4, reps: '60-90 s', weight: '+ 10 kg', rest: '30 s' } }, cues: 'Linea recta hombro-cadera-tobillo, gluteo apretado, respiracion controlada.' },
+  plancha_lateral: { name_es: 'Plancha Lateral', name_en: 'Side Plank', muscle: 'Oblicuos, core lateral', musclewiki: 'https://musclewiki.com/bodyweight/male/abdominals/side-plank', phases: { 1: { sets: 3, reps: '20 s/lado', weight: 'peso corporal', rest: '30 s' }, 2: { sets: 3, reps: '30 s/lado', weight: 'peso corporal', rest: '30 s' }, 3: { sets: 3, reps: '45 s/lado', weight: 'peso corporal', rest: '30 s' }, 4: { sets: 3, reps: '60 s/lado', weight: 'con elevacion pierna', rest: '30 s' } }, cues: 'Linea recta lateral, cadera arriba, no la dejes caer al piso.' },
+  cardio_z2_short: { name_es: 'Caminata o trote Zona 2', name_en: 'Z2 Walk or Light Jog', muscle: 'Sistema cardiovascular', musclewiki: null, phases: { 1: { sets: 1, reps: '30 min', weight: 'FC 65-75%', rest: '—' }, 2: { sets: 1, reps: '35 min', weight: 'FC 65-75%', rest: '—' }, 3: { sets: 1, reps: '40 min', weight: 'FC 70-75%', rest: '—' }, 4: { sets: 1, reps: '40 min', weight: 'FC 70-78%', rest: '—' } }, cues: 'Debes poder mantener conversacion. Si jadeas, bajas.' },
+  cardio_z2_long: { name_es: 'Cardio largo Zona 2', name_en: 'Long Z2 Cardio', muscle: 'Sistema oxidativo', musclewiki: null, phases: { 1: { sets: 1, reps: '40 min', weight: 'FC 65-75%', rest: '—' }, 2: { sets: 1, reps: '45 min', weight: 'FC 65-75%', rest: '—' }, 3: { sets: 1, reps: '50 min', weight: 'FC 70-75%', rest: '—' }, 4: { sets: 1, reps: '60 min', weight: 'FC 70-78%', rest: '—' } }, cues: 'Protocolo Iñigo San Millan — mismo ritmo de inicio a fin.' },
+  movilidad: { name_es: 'Movilidad articular', name_en: 'Joint Mobility', muscle: 'Cadera, hombro, columna', musclewiki: null, phases: { 1: { sets: 1, reps: '10 min', weight: '—', rest: '—' }, 2: { sets: 1, reps: '10 min', weight: '—', rest: '—' }, 3: { sets: 1, reps: '10 min', weight: '—', rest: '—' }, 4: { sets: 1, reps: '10 min', weight: '—', rest: '—' } }, cues: 'Circulos hombro, rotaciones cadera, gato-vaca, sentadilla profunda con balanceo.' },
+  yoga: { name_es: 'Yoga o estiramiento global', name_en: 'Yoga or Stretch', muscle: 'Fascia, sistema nervioso', musclewiki: null, phases: { 1: { sets: 1, reps: '20 min', weight: '—', rest: '—' }, 2: { sets: 1, reps: '25 min', weight: '—', rest: '—' }, 3: { sets: 1, reps: '30 min', weight: '—', rest: '—' }, 4: { sets: 1, reps: '30 min', weight: '—', rest: '—' } }, cues: 'Saludo al sol, perro abajo, paloma, postura del nino. Respiracion 4-7-8.' },
+  paseo: { name_es: 'Paseo facil', name_en: 'Easy Walk', muscle: 'Recuperacion', musclewiki: null, phases: { 1: { sets: 1, reps: '20 min', weight: '—', rest: '—' }, 2: { sets: 1, reps: '25 min', weight: '—', rest: '—' }, 3: { sets: 1, reps: '30 min', weight: '—', rest: '—' }, 4: { sets: 1, reps: '30 min', weight: '—', rest: '—' } }, cues: 'Al aire libre. Sin metricas. Solo moverse y respirar.' },
+};
+
+const WORKOUTS = {
+  upper_a: { label: 'Upper Body A', duration: '60-70 min', tagline: 'Empuje y traccion superior', exerciseIds: ['press_pecho', 'remo', 'elev_lateral', 'curl_biceps', 'plancha'] },
+  upper_b: { label: 'Upper Body B', duration: '60-70 min', tagline: 'Volumen y refinamiento', exerciseIds: ['press_pecho', 'remo', 'elev_lateral', 'curl_martillo', 'plancha_lateral'] },
+  lower_a: { label: 'Lower Body A', duration: '50-60 min', tagline: 'Piernas, gluteos y core', exerciseIds: ['sentadilla_goblet', 'swing', 'rdl', 'plancha'] },
+  lower_b: { label: 'Lower Body B', duration: '50-60 min', tagline: 'Fuerza explosiva inferior', exerciseIds: ['sentadilla_bulgara', 'swing', 'puente_gluteo', 'plancha_lateral'] },
+  cardio_short: { label: 'Cardio corto + movilidad', duration: '30-40 min', tagline: 'Recuperacion activa', exerciseIds: ['cardio_z2_short', 'movilidad'] },
+  cardio_long: { label: 'Cardio largo Zona 2', duration: '40-60 min', tagline: 'Conversacional, mitocondrial', exerciseIds: ['cardio_z2_long'] },
+  rest: { label: 'Descanso activo', duration: '20-30 min', tagline: 'Yoga, estiramiento, paseo', exerciseIds: ['yoga', 'paseo'] },
+};
+
+// Since Day 1 = Tuesday May 19, 2026, structure week starting Tuesday
+const WEEKLY_SCHEDULE_BY_DAY_IN_WEEK = {
+  0: { name: 'Martes', type: 'upper_a' },    // Day 1 = Tuesday
+  1: { name: 'Miercoles', type: 'lower_a' },
+  2: { name: 'Jueves', type: 'cardio_short' },
+  3: { name: 'Viernes', type: 'upper_b' },
+  4: { name: 'Sabado', type: 'lower_b' },
+  5: { name: 'Domingo', type: 'cardio_long' },
+  6: { name: 'Lunes', type: 'rest' },
+};
+
+// ============================================================
+// NUTRITION + SUPPLEMENTS + LABS
+// ============================================================
+
+const NUTRITION = [
+  { time: '6:30 am', meal: 'Hidratacion ritual', detail: '500 ml agua + zumo medio limon + pizca sal marina rosada.' },
+  { time: '7:00 am', meal: 'Licuado verde funcional', detail: 'Espinaca, kale, apio, pepino, kiwi, pina, aguacate (1/4), uchuvas, jengibre, cucurma, pimienta negra, limon, agua coco. + 10g colageno marino + 25g whey isolate.' },
+  { time: '9:30 am', meal: 'Cafe + suplementos AM', detail: 'Espresso o prensa francesa, negro. Max 2 tazas antes mediodia. Tomas: D3+K2, Omega-3, Aceite Oregano.' },
+  { time: '1:00 pm', meal: 'Almuerzo principal', detail: '180-200g pescado/pollo/legumbre + vegetales asados + 1/2 taza quinoa o batata + oliva extra virgen. Creatina 5g.' },
+  { time: '4:00 pm', meal: 'Snack estrategico', detail: 'Almendras crudas (20-25) + pera o manzana verde.' },
+  { time: '7:30 pm', meal: 'Cena ligera', detail: 'Pescado azul o huevos + ensalada amplia con grasas + verdura cocida. Cero carbo refinado.' },
+  { time: '9:00 pm', meal: 'Cierre nocturno', detail: 'Te manzanilla. Magnesio Glicinato 200-400mg. Cama 10:30 pm max.' },
+];
+
+const NUTRITION_RULES = [
+  { rule: 'Ayuno intermitente 14-16h', detail: 'Ultima 7:30 pm, primera 7:00 am siguiente.' },
+  { rule: 'Proteina objetivo: ~175g/dia', detail: '~2.5g/kg de peso. Distribuye en 4 tomas.' },
+  { rule: 'Cero ultra-procesados', detail: 'Mas de 5 ingredientes desconocidos = no entra.' },
+  { rule: 'Aceites refinados eliminados', detail: 'Solo oliva extra virgen, aguacate, coco.' },
+  { rule: 'Alcohol: max 2 copas/semana', detail: 'Vino tinto preferente. Cero destilados entre semana.' },
+];
+
+const SUPPLEMENTS_CORE = [
+  { name: 'Vitamina D3 + K2', dose: '5000 UI / 100 mcg', timing: 'Con cafe matutino', brand: 'Thorne D3+K2 Liquid', source: 'iHerb' },
+  { name: 'Omega-3 EPA/DHA', dose: '2g EPA+DHA', timing: 'Con almuerzo', brand: 'Nordic Naturals Ultimate Omega 2X', source: 'iHerb / MercadoLibre' },
+  { name: 'Magnesio Glicinato', dose: '200-400 mg', timing: 'Post-entreno o 9 pm', brand: 'Thorne Magnesium Bisglycinate', source: 'iHerb' },
+  { name: 'Creatina Monohidrato', dose: '5g diarios — sin loading', timing: 'En shake post-entreno o con almuerzo', brand: 'Optimum Nutrition Creapure', source: 'MercadoLibre Colombia' },
+  { name: 'Colageno Marino', dose: '10g', timing: 'En licuado matutino con vitamina C', brand: 'Vital Proteins Marine Collagen', source: 'iHerb' },
+  { name: 'Aceite de Oregano', dose: '2 gotas en agua', timing: 'Con cafe matutino, 7 dias on/off', brand: 'NOW Foods Oregano Oil', source: 'iHerb' },
+  { name: 'Proteina Whey Isolate', dose: '25-30g por toma', timing: 'Licuado + post-entreno', brand: 'Optimum Nutrition Gold Standard Isolate', source: 'MercadoLibre' },
+];
+
+const SUPPLEMENTS_PENDING = [
+  { name: 'Zinc Picolinato', reason: 'Esperar zinc serico' },
+  { name: 'Vitamina A retinol', reason: 'Solo si laboratorio muestra deficiencia' },
+  { name: 'Ashwagandha KSM-66', reason: 'Esperar cortisol AM' },
+  { name: 'B12 Metilcobalamina', reason: 'Si B12 < 500 pg/ml' },
+  { name: 'Probiotico multicepa', reason: 'Esperar microbioma' },
+  { name: 'NMN o NR', reason: 'Fase 4 o post-90 dias' },
+];
+
+const LAB_PANEL = {
+  tier1: {
+    label: 'Tier 1 — Intransables',
+    when: 'Ordenar ESTA SEMANA',
+    cost: '$1.6-2.2M COP',
+    sections: [
+      { category: 'Hormonal completo', markers: [
+        { name: 'Testosterona total', why: 'Baseline andrologico a los 47' },
+        { name: 'Testosterona libre', why: 'Lo biodisponible, no el almacenado' },
+        { name: 'SHBG', why: 'Sin esto los dos anteriores son medio mapa' },
+        { name: 'Estradiol (E2)', why: 'A los 47 aromatizas — clave para grasa abdominal' },
+        { name: 'DHEA-S', why: 'Hormona adrenal madre, desploma con la edad' },
+        { name: 'Cortisol AM (8 am)', why: 'Trasnocho Recode lo descontrola' },
+        { name: 'TSH', why: 'Tiroides controla metabolismo y composicion' },
+        { name: 'T4 libre', why: 'El activo, no solo el regulador' },
+      ]},
+      { category: 'Metabolico completo', markers: [
+        { name: 'Perfil lipidico completo', why: 'Base cardiovascular' },
+        { name: 'ApoB', why: 'Predice riesgo cardio mejor que LDL-C' },
+        { name: 'Lp(a)', why: 'Genetico, una vez en la vida' },
+        { name: 'Glucosa en ayunas', why: 'Base metabolica' },
+        { name: 'HbA1c', why: 'Glucosa promedio 3 meses' },
+        { name: 'Insulina en ayunas', why: 'Junto con glucosa = HOMA-IR' },
+        { name: 'Hemograma completo', why: 'Base general' },
+        { name: 'Creatinina + eGFR', why: 'Funcion renal' },
+        { name: 'AST, ALT, GGT', why: 'Funcion hepatica' },
+      ]},
+      { category: 'Micronutrientes core', markers: [
+        { name: 'Vitamina D 25-OH', why: 'Bogota nublada — casi seguro deficitario' },
+        { name: 'Vitamina B12', why: 'Cognicion + energia' },
+        { name: 'Ferritina', why: 'Hombres delgados que entrenan se deficientan' },
+        { name: 'Zinc en suero', why: 'Inmune, testosterona, piel (keratosis pilaris)' },
+        { name: 'Magnesio RBC', why: 'Sueno, recuperacion, glicemia' },
+      ]},
+      { category: 'Inflamacion y longevidad', markers: [
+        { name: 'PCR ultrasensible (hs-CRP)', why: 'Inflamacion sistemica' },
+        { name: 'Homocisteina', why: 'Predictor cardio Y cognitivo' },
+        { name: 'Acido urico', why: 'Inflamacion + metabolico' },
+      ]},
+    ],
+  },
+  tier2: {
+    label: 'Tier 2 — Importantes',
+    when: 'Dentro de 30 dias',
+    cost: '$800k-1.5M COP',
+    sections: [
+      { category: 'Refinamiento', markers: [
+        { name: 'T3 libre', why: 'Refina tiroides si TSH/T4 sale ambiguo' },
+        { name: 'IGF-1', why: 'Proxy de hormona de crecimiento' },
+        { name: 'Hierro serico + saturacion transferrina', why: 'Cierra cuadro de hierro' },
+        { name: 'Folato', why: 'Con B12 y homocisteina' },
+        { name: 'Fibrinogeno', why: 'Coagulacion + inflamacion' },
+        { name: 'Microbioma intestinal', why: 'Vitalea o Atlas Biomed' },
+        { name: 'Test genetico basico', why: '23andMe — APOE, MTHFR, CYP' },
+      ]},
+    ],
+  },
+  tier3: {
+    label: 'Tier 3 — Refinamiento avanzado',
+    when: 'Fase 3 o post-90 dias',
+    cost: 'Variable',
+    sections: [
+      { category: 'Marcadores avanzados', markers: [
+        { name: 'Omega-3 index', why: 'Validar suplementacion' },
+        { name: 'Coenzima Q10', why: 'Si recuperacion no responde' },
+        { name: 'Glutation', why: 'Estado antioxidante' },
+        { name: 'Vitamina K2', why: 'Sospecha de descalcificacion arterial' },
+      ]},
+    ],
+  },
+};
+
+const IMAGING_TESTS = [
+  { name: 'DEXA Scan inicial', purpose: 'Composicion corporal + densidad osea baseline', where: 'Clinica del Country o BIOIMAGEN', cost: '$280-350k COP', priority: 'ALTA', when: 'Esta semana', action: 'Pago particular, no requiere orden.' },
+  { name: 'RM Cerebral simple sin contraste', purpose: 'Baseline cognitivo', where: 'Clinica del Country preferiblemente', cost: '$500-700k COP', priority: 'ALTA', when: 'Esta semana, ideal mismo dia que DEXA', action: 'No necesitas contraste sin sintomas.' },
+  { name: 'DEXA Dia 45', purpose: 'Control intermedio', where: 'Misma clinica', cost: '$280-350k COP', priority: 'MEDIA', when: 'Dia 45', action: 'Validar mitad del camino.' },
+  { name: 'DEXA Dia 90', purpose: 'Comparacion total 90 dias', where: 'Misma clinica', cost: '$280-350k COP', priority: 'ALTA', when: 'Dia 90', action: 'Reservar 2 semanas antes.' },
+];
+
+const LAB_PROVIDERS = [
+  { name: 'Synlab Colombia', url: 'synlabcolombia.com', best: 'Panel sanguineo Tier 1 + 2 — online, claro, sedes Chico/Cedritos/Santa Barbara' },
+  { name: 'LIH', url: 'Chico, Bogota', best: 'Hormonal refinado, mejor precision en Test libre y SHBG' },
+  { name: 'Quest Diagnostics Colombia', url: 'questcolombia.com', best: 'Alternativa a Synlab' },
+  { name: 'Vitalea', url: 'vitalea.com.co', best: 'Microbioma y toma a domicilio' },
+  { name: 'Clinica del Country', url: 'clinicadelcountry.com', best: 'DEXA + RM cerebral mismo dia' },
+];
+
+// ============================================================
+// HELPERS
+// ============================================================
+
+const getDayNumber = () => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const start = new Date(PROGRAM_START);
+  start.setHours(0, 0, 0, 0);
+  const diff = Math.floor((today - start) / (1000 * 60 * 60 * 24)) + 1;
+  return Math.max(1, Math.min(TOTAL_DAYS, diff));
+};
+
+const getPhase = (day) => day <= 21 ? 1 : day <= 42 ? 2 : day <= 63 ? 3 : 4;
+const getPhaseLabel = (p) => ['Base', 'Optimizacion', 'Intensificacion', 'Peak'][p - 1];
+const getPhaseRange = (p) => [[1, 21], [22, 42], [43, 63], [64, 90]][p - 1];
+const getWeekNumber = (day) => Math.ceil(day / 7);
+
+const getDateForDay = (day) => {
+  const d = new Date(PROGRAM_START);
+  d.setDate(d.getDate() + day - 1);
+  return d;
+};
+
+const formatDate = (d) => {
+  const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  return `${d.getDate()} ${months[d.getMonth()]}`;
+};
+
+const getDayDateKey = (day) => {
+  const d = getDateForDay(day);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+const getWorkoutForDay = (day) => {
+  const idx = (day - 1) % 7;
+  return WEEKLY_SCHEDULE_BY_DAY_IN_WEEK[idx];
+};
+
+// ============================================================
+// WeightInput — controlled with local sync
+// ============================================================
+
+function WeightInput({ savedValue, onSave }) {
+  const [val, setVal] = useState(savedValue || '');
+  const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    if (!focused) setVal(savedValue || '');
+  }, [savedValue, focused]);
+
+  return (
+    <input
+      className="input"
+      type="text"
+      placeholder="Peso real usado (Enter o sal del campo para guardar)"
+      value={val}
+      onChange={(e) => setVal(e.target.value)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => {
+        setFocused(false);
+        if (val !== (savedValue || '')) onSave(val);
+      }}
+      onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur(); }}
+      style={{ maxWidth: '400px', marginTop: '0.5rem' }}
+    />
+  );
+}
+
+// ============================================================
+// MAIN APP
+// ============================================================
+
+function App() {
+  const day = useMemo(() => getDayNumber(), []);
+  const phase = useMemo(() => getPhase(day), [day]);
+  const phaseRange = useMemo(() => getPhaseRange(phase), [phase]);
+  const week = useMemo(() => getWeekNumber(day), [day]);
+  const todayWorkout = useMemo(() => getWorkoutForDay(day), [day]);
+
+  const [activeTab, setActiveTab] = useState('hoy');
+  const [habitsState, setHabitsState] = useState(() => storage.get('sa10_habits') || {});
+  const [workoutLog, setWorkoutLog] = useState(() => storage.get('sa10_workout_log') || {});
+  const [nightLog, setNightLog] = useState(() => storage.get('sa10_night_log') || {});
+  const [measuresState, setMeasuresState] = useState(() => storage.get('sa10_measures') || []);
+  const [diagnosticsState, setDiagnosticsState] = useState(() => storage.get('sa10_diagnostics') || {});
+  const [labMarkers, setLabMarkers] = useState(() => storage.get('sa10_lab_markers') || {});
+  const [calendarWeek, setCalendarWeek] = useState(week);
+  const [selectedCalDay, setSelectedCalDay] = useState(day);
+
+  const todayKey = getDayDateKey(day);
+  const todayHabits = habitsState[todayKey] || {};
+  const todayHabitsDone = HABITS.filter(h => todayHabits[h.id]).length;
+  const todayWorkoutLog = workoutLog[todayKey] || {};
+  const todayWorkoutDone = WORKOUTS[todayWorkout.type].exerciseIds.filter(id => todayWorkoutLog[id]?.done).length;
+  const todayNightLog = nightLog[todayKey] || {};
+  const allNightIds = [
+    ...NIGHT_ARMS.warmup.exercises.map(e => e.id),
+    ...NIGHT_ARMS.supersetA.exercises.map(e => e.id),
+    ...NIGHT_ARMS.supersetB.exercises.map(e => e.id),
+    ...NIGHT_ARMS.finisher.exercises.map(e => e.id),
+  ];
+  const todayNightDone = allNightIds.filter(id => todayNightLog[id]).length;
+
+  const toggleHabit = (habitId) => {
+    setHabitsState(prev => {
+      const next = { ...prev, [todayKey]: { ...(prev[todayKey] || {}), [habitId]: !(prev[todayKey] || {})[habitId] } };
+      storage.set('sa10_habits', next);
+      return next;
+    });
+  };
+
+  const toggleExercise = (calDay, exId, field = 'done', value = null) => {
+    const key = getDayDateKey(calDay);
+    setWorkoutLog(prev => {
+      const dayLog = prev[key] || {};
+      const exLog = dayLog[exId] || {};
+      const newValue = value !== null ? value : !exLog[field];
+      const next = { ...prev, [key]: { ...dayLog, [exId]: { ...exLog, [field]: newValue } } };
+      storage.set('sa10_workout_log', next);
+      return next;
+    });
+  };
+
+  const toggleNight = (exId) => {
+    setNightLog(prev => {
+      const dayLog = prev[todayKey] || {};
+      const next = { ...prev, [todayKey]: { ...dayLog, [exId]: !dayLog[exId] } };
+      storage.set('sa10_night_log', next);
+      return next;
+    });
+  };
+
+  const addMeasurement = (entry) => {
+    setMeasuresState(prev => {
+      const next = [...prev, { ...entry, date: new Date().toISOString() }];
+      storage.set('sa10_measures', next);
+      return next;
+    });
+  };
+
+  const toggleImaging = (idx) => {
+    setDiagnosticsState(prev => {
+      const next = { ...prev, [idx]: !prev[idx] };
+      storage.set('sa10_diagnostics', next);
+      return next;
+    });
+  };
+
+  const toggleMarker = (key) => {
+    setLabMarkers(prev => {
+      const next = { ...prev, [key]: !prev[key] };
+      storage.set('sa10_lab_markers', next);
+      return next;
+    });
+  };
+
+  // Compute dashboard streak
+  const streak = useMemo(() => {
+    let s = 0;
+    for (let d = day; d >= 1; d--) {
+      const k = getDayDateKey(d);
+      const hb = habitsState[k] || {};
+      const completed = HABITS.filter(h => hb[h.id]).length;
+      if (completed >= 8) s++;
+      else break;
+    }
+    return s;
+  }, [habitsState, day]);
+
+  return (
+    <div style={{ minHeight: '100vh' }}>
+      {/* HEADER */}
+      <header style={{ background: 'var(--charcoal)', color: 'var(--cream)', padding: '1.5rem 1.25rem', borderBottom: '2px solid var(--gold)' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '1rem' }}>
+            <div>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.3em', color: 'var(--gold)', marginBottom: '0.25rem' }}>
+                MANUAL · {VERSION} · CHIA, COLOMBIA
+              </div>
+              <h1 className="serif" style={{ fontSize: '2rem', margin: 0, fontWeight: 500, letterSpacing: '0.02em' }}>{PROGRAM_NAME}</h1>
+              <div className="serif" style={{ fontSize: '0.9rem', opacity: 0.7, fontStyle: 'italic', marginTop: '0.2rem' }}>
+                Juan Fe · Inicio 19 mayo 2026 · Meta 16 agosto 2026
+              </div>
+            </div>
+            <div style={{ textAlign: 'right' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', color: 'var(--gold)' }}>DIA</div>
+              <div className="serif" style={{ fontSize: '2.5rem', lineHeight: 1, fontWeight: 500 }}>
+                {day}<span style={{ fontSize: '1rem', opacity: 0.5 }}> / {TOTAL_DAYS}</span>
+              </div>
+              <div style={{ fontSize: '0.75rem', marginTop: '0.25rem', opacity: 0.8 }}>
+                Fase {phase} · {getPhaseLabel(phase)} <span style={{ opacity: 0.5 }}>(dias {phaseRange[0]}-{phaseRange[1]})</span>
+              </div>
+            </div>
+          </div>
+          <div className="progress-track" style={{ marginTop: '1.25rem', background: 'rgba(255,255,255,0.1)' }}>
+            <div className="progress-fill" style={{ width: `${(day / TOTAL_DAYS) * 100}%` }} />
+          </div>
+        </div>
+      </header>
+
+      {/* TAB NAV */}
+      <nav style={{ background: 'var(--cream)', borderBottom: '1px solid var(--divider)', position: 'sticky', top: 0, zIndex: 10 }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0.5rem 1rem', display: 'flex', gap: '0.25rem', overflowX: 'auto' }}>
+          {[
+            { id: 'hoy', label: 'Hoy' },
+            { id: 'dash', label: 'Dashboard' },
+            { id: 'entreno', label: 'Calendario' },
+            { id: 'ejercicios', label: 'Ejercicios' },
+            { id: 'comida', label: 'Comida' },
+            { id: 'suplementos', label: 'Suplementos' },
+            { id: 'examenes', label: 'Examenes' },
+            { id: 'medidas', label: 'Medidas' },
+          ].map(tab => (
+            <button key={tab.id} className={`tab-btn ${activeTab === tab.id ? 'active' : ''}`} onClick={() => setActiveTab(tab.id)}>
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <main style={{ maxWidth: '1100px', margin: '0 auto', padding: '2rem 1.25rem 4rem' }}>
+
+        {/* HOY */}
+        {activeTab === 'hoy' && (
+          <div>
+            <div style={{ marginBottom: '2rem' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.25em', color: 'var(--gold)', textTransform: 'uppercase' }}>Hoy · {formatDate(new Date())}</div>
+              <h2 className="serif" style={{ fontSize: '2rem', margin: '0.25rem 0 0.5rem', fontWeight: 500 }}>{WORKOUTS[todayWorkout.type].label}</h2>
+              <div className="serif" style={{ fontStyle: 'italic', color: 'var(--charcoal-soft)' }}>{WORKOUTS[todayWorkout.type].tagline}</div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+
+              {/* MAIN WORKOUT */}
+              <div className="card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                  <h3 className="serif" style={{ fontSize: '1.3rem', margin: 0, fontWeight: 500 }}>Sesion principal del dia</h3>
+                  <span className="pill pill-gold">{WORKOUTS[todayWorkout.type].duration}</span>
+                </div>
+
+                {todayWorkout.type !== 'rest' && todayWorkout.type !== 'cardio_short' && todayWorkout.type !== 'cardio_long' && (
+                  <div style={{ marginBottom: '1rem', padding: '0.75rem', background: 'var(--cream)', borderLeft: '3px solid var(--sage)', fontSize: '0.85rem' }}>
+                    <strong>Protocolo previo:</strong> 10 min calentamiento + 5 min piriforme. Total sesion 65-80 min con estiramiento final.
+                  </div>
+                )}
+
+                {WORKOUTS[todayWorkout.type].exerciseIds.map(exId => {
+                  const ex = EXERCISE_LIBRARY[exId];
+                  const exLog = todayWorkoutLog[exId] || {};
+                  const pr = ex.phases[phase];
+                  return (
+                    <div key={exId} style={{ padding: '1rem 0', borderBottom: '1px solid var(--divider)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
+                        <div style={{ flex: 1 }}>
+                          <div style={{ fontWeight: 600 }}>{ex.name_es}</div>
+                          <div style={{ fontSize: '0.8rem', color: 'var(--charcoal-soft)', fontStyle: 'italic' }}>{ex.name_en} · {ex.muscle}</div>
+                          <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.4rem', flexWrap: 'wrap' }}>
+                            <span className="pill pill-outline">{pr.sets} series</span>
+                            <span className="pill pill-outline">{pr.reps} reps</span>
+                            <span className="pill pill-outline">{pr.weight}</span>
+                            <span className="pill pill-outline">Desc {pr.rest}</span>
+                          </div>
+                          <div style={{ fontSize: '0.78rem', color: 'var(--charcoal-soft)', marginTop: '0.5rem', lineHeight: 1.5 }}>
+                            <strong style={{ color: 'var(--charcoal)' }}>Tecnica:</strong> {ex.cues}
+                          </div>
+                          <WeightInput savedValue={exLog.actualWeight} onSave={(v) => toggleExercise(day, exId, 'actualWeight', v)} />
+                        </div>
+                        <div className={`checkbox ${exLog.done ? 'checked' : ''}`} onClick={() => toggleExercise(day, exId)}>
+                          {exLog.done && <Icon.Check size={14} color="white" />}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* NIGHT ARMS */}
+              <div className="card-night">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  <div>
+                    <div style={{ fontSize: '0.65rem', letterSpacing: '0.25em', color: 'var(--gold)', textTransform: 'uppercase' }}>9:00 PM · todos los dias</div>
+                    <h3 className="serif" style={{ fontSize: '1.4rem', margin: '0.2rem 0 0', fontWeight: 500 }}>Night Arms</h3>
+                    <div className="serif" style={{ fontStyle: 'italic', opacity: 0.7, fontSize: '0.85rem' }}>15 minutos. Brazos. Antes de dormir.</div>
+                  </div>
+                  <span className="pill pill-gold">{todayNightDone} / {allNightIds.length}</span>
+                </div>
+
+                <div className="progress-track" style={{ background: 'rgba(255,255,255,0.1)', margin: '0.5rem 0 1rem' }}>
+                  <div className="progress-fill" style={{ width: `${(todayNightDone / allNightIds.length) * 100}%` }} />
+                </div>
+
+                {/* Warmup */}
+                <div style={{ marginBottom: '1rem' }}>
+                  <div style={{ fontSize: '0.75rem', letterSpacing: '0.15em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: '0.5rem' }}>{NIGHT_ARMS.warmup.label}</div>
+                  {NIGHT_ARMS.warmup.exercises.map(ex => (
+                    <div key={ex.id} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.4rem 0', cursor: 'pointer' }} onClick={() => toggleNight(ex.id)}>
+                      <div className={`checkbox checkbox-dark ${todayNightLog[ex.id] ? 'checked' : ''}`}>
+                        {todayNightLog[ex.id] && <Icon.Check size={14} color="white" />}
+                      </div>
+                      <div style={{ flex: 1, fontSize: '0.88rem' }}>
+                        <span>{ex.name}</span>
+                        <span style={{ opacity: 0.6, marginLeft: '0.5rem', fontSize: '0.8rem' }}>· {ex.detail}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Superset A */}
+                <div style={{ marginBottom: '1rem' }}>
+                  <div style={{ fontSize: '0.75rem', letterSpacing: '0.15em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: '0.3rem' }}>{NIGHT_ARMS.supersetA.label}</div>
+                  <div style={{ fontSize: '0.75rem', opacity: 0.6, fontStyle: 'italic', marginBottom: '0.5rem' }}>{NIGHT_ARMS.supersetA.note}</div>
+                  {NIGHT_ARMS.supersetA.exercises.map(ex => (
+                    <div key={ex.id} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.5rem 0', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.08)' }} onClick={() => toggleNight(ex.id)}>
+                      <div className={`checkbox checkbox-dark ${todayNightLog[ex.id] ? 'checked' : ''}`}>
+                        {todayNightLog[ex.id] && <Icon.Check size={14} color="white" />}
+                      </div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>{ex.name}</div>
+                        <div style={{ fontSize: '0.78rem', opacity: 0.7, marginTop: '0.1rem' }}>{ex.detail} · {ex.weight}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Superset B */}
+                <div style={{ marginBottom: '1rem' }}>
+                  <div style={{ fontSize: '0.75rem', letterSpacing: '0.15em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: '0.3rem' }}>{NIGHT_ARMS.supersetB.label}</div>
+                  <div style={{ fontSize: '0.75rem', opacity: 0.6, fontStyle: 'italic', marginBottom: '0.5rem' }}>{NIGHT_ARMS.supersetB.note}</div>
+                  {NIGHT_ARMS.supersetB.exercises.map(ex => (
+                    <div key={ex.id} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.5rem 0', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.08)' }} onClick={() => toggleNight(ex.id)}>
+                      <div className={`checkbox checkbox-dark ${todayNightLog[ex.id] ? 'checked' : ''}`}>
+                        {todayNightLog[ex.id] && <Icon.Check size={14} color="white" />}
+                      </div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>{ex.name}</div>
+                        <div style={{ fontSize: '0.78rem', opacity: 0.7, marginTop: '0.1rem' }}>{ex.detail} · {ex.weight}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Finisher */}
+                <div>
+                  <div style={{ fontSize: '0.75rem', letterSpacing: '0.15em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: '0.3rem' }}>{NIGHT_ARMS.finisher.label}</div>
+                  <div style={{ fontSize: '0.75rem', opacity: 0.6, fontStyle: 'italic', marginBottom: '0.5rem' }}>{NIGHT_ARMS.finisher.note}</div>
+                  {NIGHT_ARMS.finisher.exercises.map(ex => (
+                    <div key={ex.id} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.5rem 0', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.08)' }} onClick={() => toggleNight(ex.id)}>
+                      <div className={`checkbox checkbox-dark ${todayNightLog[ex.id] ? 'checked' : ''}`}>
+                        {todayNightLog[ex.id] && <Icon.Check size={14} color="white" />}
+                      </div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>{ex.name}</div>
+                        <div style={{ fontSize: '0.78rem', opacity: 0.7, marginTop: '0.1rem' }}>{ex.detail} · {ex.weight}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* HABITS */}
+              <div className="card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                  <h3 className="serif" style={{ fontSize: '1.3rem', margin: 0, fontWeight: 500 }}>Habitos del dia</h3>
+                  <span className="pill pill-sage">{todayHabitsDone} / {HABITS.length}</span>
+                </div>
+                <div className="progress-track" style={{ marginBottom: '1rem' }}>
+                  <div className="progress-fill" style={{ width: `${(todayHabitsDone / HABITS.length) * 100}%` }} />
+                </div>
+                {HABITS.map(h => (
+                  <div key={h.id} className="habit-row" onClick={() => toggleHabit(h.id)}>
+                    <div className={`checkbox ${todayHabits[h.id] ? 'checked' : ''}`}>
+                      {todayHabits[h.id] && <Icon.Check size={14} color="white" />}
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontSize: '0.9rem' }}>{h.label}</div>
+                      <div style={{ fontSize: '0.7rem', color: 'var(--charcoal-soft)' }}>{h.time}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* PIRIFORME */}
+              <div className="card-accent">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                  <h3 className="serif" style={{ fontSize: '1.1rem', margin: 0, fontWeight: 500 }}>Protocolo piriforme · 3x al dia</h3>
+                  <span className="pill pill-rust">PRIORIDAD</span>
+                </div>
+                <p style={{ fontSize: '0.85rem', color: 'var(--charcoal-soft)', margin: '0 0 0.75rem' }}>
+                  Manana, tarde y noche. Sin excepciones, incluso en descanso. Hasta resolucion completa.
+                </p>
+                {PIRIFORME.map((p, i) => (
+                  <div key={i} style={{ padding: '0.5rem 0', fontSize: '0.85rem' }}>
+                    <strong>{i + 1}. {p.name}</strong>
+                    <div style={{ color: 'var(--charcoal-soft)', fontSize: '0.8rem', marginTop: '0.1rem' }}>{p.detail}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* MOTIVATION */}
+              <div style={{ padding: '1.5rem', background: 'var(--charcoal)', color: 'var(--cream)', borderRadius: '4px' }}>
+                <div style={{ fontSize: '0.7rem', letterSpacing: '0.25em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
+                  Fase {phase} · {getPhaseLabel(phase)}
+                </div>
+                <p className="serif drop-cap" style={{ fontSize: '1.05rem', lineHeight: 1.55, margin: 0, fontStyle: 'italic' }}>
+                  {phase === 1 && 'Estas construyendo la base. No buscas heroismo, buscas consistencia. Lo extraordinario nace de lo ordinario repetido con precision.'}
+                  {phase === 2 && 'Ya tienes ritmo. Ahora aprietas el torno: peso sube, descanso baja, calidad de movimiento se refina.'}
+                  {phase === 3 && 'Intensificacion. Tu cuerpo ya sabe que hacer. Tu mente decide cuanto duele esto. Empuja el limite con tecnica perfecta.'}
+                  {phase === 4 && 'Peak. Las ultimas tres semanas son donde se gana o se pierde el resultado final. Disciplina sin negociacion.'}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* DASHBOARD */}
+        {activeTab === 'dash' && (
+          <div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.25em', color: 'var(--gold)', textTransform: 'uppercase' }}>Resumen integral</div>
+              <h2 className="serif" style={{ fontSize: '2rem', margin: '0.25rem 0 0.5rem', fontWeight: 500 }}>Dashboard</h2>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem', marginBottom: '1.5rem' }}>
+              <div className="dash-stat">
+                <div className="dash-stat-num">{day}</div>
+                <div className="dash-stat-label">Dia actual</div>
+              </div>
+              <div className="dash-stat">
+                <div className="dash-stat-num">{TOTAL_DAYS - day}</div>
+                <div className="dash-stat-label">Dias restantes</div>
+              </div>
+              <div className="dash-stat">
+                <div className="dash-stat-num">{phase}</div>
+                <div className="dash-stat-label">Fase actual</div>
+              </div>
+              <div className="dash-stat">
+                <div className="dash-stat-num">{streak}</div>
+                <div className="dash-stat-label">Racha (dias)</div>
+              </div>
+              <div className="dash-stat">
+                <div className="dash-stat-num">{Math.round((day / TOTAL_DAYS) * 100)}%</div>
+                <div className="dash-stat-label">Progreso</div>
+              </div>
+            </div>
+
+            <div className="card" style={{ marginBottom: '1.5rem' }}>
+              <h3 className="serif" style={{ fontSize: '1.2rem', margin: '0 0 1rem', fontWeight: 500 }}>Estado de hoy</h3>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem' }}>
+                <div style={{ padding: '0.75rem', border: '1px solid var(--divider)', borderRadius: '3px' }}>
+                  <div style={{ fontSize: '0.7rem', letterSpacing: '0.15em', color: 'var(--charcoal-soft)', textTransform: 'uppercase' }}>Habitos</div>
+                  <div className="serif" style={{ fontSize: '1.4rem', fontWeight: 500 }}>{todayHabitsDone} / {HABITS.length}</div>
+                  <div className="progress-track" style={{ marginTop: '0.4rem' }}><div className="progress-fill" style={{ width: `${(todayHabitsDone / HABITS.length) * 100}%` }} /></div>
+                </div>
+                <div style={{ padding: '0.75rem', border: '1px solid var(--divider)', borderRadius: '3px' }}>
+                  <div style={{ fontSize: '0.7rem', letterSpacing: '0.15em', color: 'var(--charcoal-soft)', textTransform: 'uppercase' }}>Entreno principal</div>
+                  <div className="serif" style={{ fontSize: '1.4rem', fontWeight: 500 }}>{todayWorkoutDone} / {WORKOUTS[todayWorkout.type].exerciseIds.length}</div>
+                  <div className="progress-track" style={{ marginTop: '0.4rem' }}><div className="progress-fill" style={{ width: `${(todayWorkoutDone / WORKOUTS[todayWorkout.type].exerciseIds.length) * 100}%` }} /></div>
+                </div>
+                <div style={{ padding: '0.75rem', border: '1px solid var(--divider)', borderRadius: '3px' }}>
+                  <div style={{ fontSize: '0.7rem', letterSpacing: '0.15em', color: 'var(--charcoal-soft)', textTransform: 'uppercase' }}>Night Arms</div>
+                  <div className="serif" style={{ fontSize: '1.4rem', fontWeight: 500 }}>{todayNightDone} / {allNightIds.length}</div>
+                  <div className="progress-track" style={{ marginTop: '0.4rem' }}><div className="progress-fill" style={{ width: `${(todayNightDone / allNightIds.length) * 100}%` }} /></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="card">
+              <h3 className="serif" style={{ fontSize: '1.2rem', margin: '0 0 1rem', fontWeight: 500 }}>Hitos del programa</h3>
+              {[
+                { day: 14, label: 'DEXA inicial + RM cerebral' },
+                { day: 30, label: 'Primera foto + medidas' },
+                { day: 45, label: 'DEXA intermedio + control hormonal' },
+                { day: 60, label: 'Segunda foto + medidas' },
+                { day: 90, label: 'DEXA final + transformacion completa' },
+              ].map(m => {
+                const date = getDateForDay(m.day);
+                const past = m.day < day;
+                const today_m = m.day === day;
+                return (
+                  <div key={m.day} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.6rem 0', borderBottom: '1px solid var(--divider)' }}>
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>{m.label}</div>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--charcoal-soft)' }}>Dia {m.day} · {formatDate(date)}</div>
+                    </div>
+                    <span className={`pill ${today_m ? 'pill-rust' : past ? 'pill-sage' : 'pill-outline'}`}>{today_m ? 'HOY' : past ? 'PASADO' : 'POR VENIR'}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* CALENDARIO */}
+        {activeTab === 'entreno' && (
+          <div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.25em', color: 'var(--gold)', textTransform: 'uppercase' }}>Calendario · 90 dias</div>
+              <h2 className="serif" style={{ fontSize: '2rem', margin: '0.25rem 0 0.5rem', fontWeight: 500 }}>Calendario</h2>
+              <div className="serif" style={{ fontStyle: 'italic', color: 'var(--charcoal-soft)' }}>Upper/Lower 4x semana + 2 cardio + 1 descanso · Night Arms TODOS los dias</div>
+            </div>
+
+            <div className="card" style={{ marginBottom: '1.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                <button className="btn-ghost" onClick={() => setCalendarWeek(Math.max(1, calendarWeek - 1))} disabled={calendarWeek === 1}>
+                  <Icon.ChevronLeft size={14} /> Anterior
+                </button>
+                <div style={{ textAlign: 'center' }}>
+                  <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', color: 'var(--gold)' }}>SEMANA</div>
+                  <div className="serif" style={{ fontSize: '1.5rem', fontWeight: 500 }}>{calendarWeek} <span style={{ opacity: 0.4, fontSize: '1rem' }}>/ 13</span></div>
+                </div>
+                <button className="btn-ghost" onClick={() => setCalendarWeek(Math.min(13, calendarWeek + 1))} disabled={calendarWeek === 13}>
+                  Siguiente <Icon.ChevronRight size={14} />
+                </button>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '0.3rem' }}>
+                {Array.from({ length: 7 }, (_, i) => {
+                  const calDay = (calendarWeek - 1) * 7 + i + 1;
+                  if (calDay > TOTAL_DAYS) return <div key={i} style={{ aspectRatio: 1 }} />;
+                  const workout = getWorkoutForDay(calDay);
+                  const isToday = calDay === day;
+                  const isFuture = calDay > day;
+                  const isSelected = calDay === selectedCalDay;
+                  const dKey = getDayDateKey(calDay);
+                  const completed = workoutLog[dKey] ? Object.values(workoutLog[dKey]).filter(e => e.done).length : 0;
+                  const total = WORKOUTS[workout.type].exerciseIds.length;
+                  return (
+                    <div key={calDay} className={`calendar-day ${isSelected ? 'selected' : ''} ${isToday ? 'today' : ''} ${workout.type === 'rest' ? 'rest' : ''} ${isFuture ? 'future' : ''}`} onClick={() => setSelectedCalDay(calDay)}>
+                      <div>
+                        <div style={{ fontSize: '0.65rem', opacity: 0.7 }}>{workout.name.substring(0, 3).toUpperCase()}</div>
+                        <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>D{calDay}</div>
+                      </div>
+                      <div style={{ fontSize: '0.6rem', opacity: 0.8, lineHeight: 1.2 }}>
+                        {workout.type === 'upper_a' && 'Upper A'}
+                        {workout.type === 'upper_b' && 'Upper B'}
+                        {workout.type === 'lower_a' && 'Lower A'}
+                        {workout.type === 'lower_b' && 'Lower B'}
+                        {workout.type === 'cardio_short' && 'Cardio'}
+                        {workout.type === 'cardio_long' && 'Z2 largo'}
+                        {workout.type === 'rest' && 'Descanso'}
+                      </div>
+                      {!isFuture && total > 0 && <div style={{ fontSize: '0.55rem', opacity: 0.7 }}>{completed}/{total}</div>}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {(() => {
+              const selWorkout = getWorkoutForDay(selectedCalDay);
+              const selPhase = getPhase(selectedCalDay);
+              const selKey = getDayDateKey(selectedCalDay);
+              return (
+                <div className="card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <div>
+                      <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', color: 'var(--gold)', textTransform: 'uppercase' }}>
+                        Dia {selectedCalDay} · {selWorkout.name} · {formatDate(getDateForDay(selectedCalDay))}
+                      </div>
+                      <h3 className="serif" style={{ fontSize: '1.5rem', margin: '0.2rem 0 0', fontWeight: 500 }}>{WORKOUTS[selWorkout.type].label}</h3>
+                      <div className="serif" style={{ fontStyle: 'italic', color: 'var(--charcoal-soft)', fontSize: '0.9rem' }}>{WORKOUTS[selWorkout.type].tagline}</div>
+                    </div>
+                    <span className="pill pill-gold">Fase {selPhase} · {getPhaseLabel(selPhase)}</span>
+                  </div>
+                  <div className="super-divider" />
+                  {WORKOUTS[selWorkout.type].exerciseIds.map(exId => {
+                    const ex = EXERCISE_LIBRARY[exId];
+                    const exLog = (workoutLog[selKey] || {})[exId] || {};
+                    const pr = ex.phases[selPhase];
+                    return (
+                      <div key={exId} style={{ padding: '1rem 0', borderBottom: '1px solid var(--divider)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
+                          <div style={{ flex: 1 }}>
+                            <div style={{ fontWeight: 600 }}>{ex.name_es}</div>
+                            <div style={{ fontSize: '0.8rem', color: 'var(--charcoal-soft)', fontStyle: 'italic' }}>{ex.name_en} · {ex.muscle}</div>
+                            <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.4rem', flexWrap: 'wrap' }}>
+                              <span className="pill pill-outline">{pr.sets} series</span>
+                              <span className="pill pill-outline">{pr.reps} reps</span>
+                              <span className="pill pill-outline">{pr.weight}</span>
+                              <span className="pill pill-outline">Desc {pr.rest}</span>
+                            </div>
+                            <div style={{ fontSize: '0.78rem', color: 'var(--charcoal-soft)', marginTop: '0.5rem' }}>
+                              <strong style={{ color: 'var(--charcoal)' }}>Tecnica:</strong> {ex.cues}
+                            </div>
+                            <WeightInput savedValue={exLog.actualWeight} onSave={(v) => toggleExercise(selectedCalDay, exId, 'actualWeight', v)} />
+                          </div>
+                          <div className={`checkbox ${exLog.done ? 'checked' : ''}`} onClick={() => toggleExercise(selectedCalDay, exId)}>
+                            {exLog.done && <Icon.Check size={14} color="white" />}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })()}
+          </div>
+        )}
+
+        {/* EJERCICIOS */}
+        {activeTab === 'ejercicios' && (
+          <div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.25em', color: 'var(--gold)', textTransform: 'uppercase' }}>Biblioteca de movimiento</div>
+              <h2 className="serif" style={{ fontSize: '2rem', margin: '0.25rem 0 0.5rem', fontWeight: 500 }}>Ejercicios</h2>
+              <div className="serif" style={{ fontStyle: 'italic', color: 'var(--charcoal-soft)' }}>Catalogo con progresion por fase y enlace a video.</div>
+            </div>
+
+            <div className="card-accent" style={{ marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '0.85rem' }}>
+                Para GIFs animados, busca el nombre en ingles en{' '}
+                <a href="https://musclewiki.com" target="_blank" rel="noreferrer" style={{ color: 'var(--gold)', fontWeight: 600 }}>musclewiki.com</a>
+                {' '}— gratis, sin registro.
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              {Object.keys(EXERCISE_LIBRARY).map(exId => {
+                const ex = EXERCISE_LIBRARY[exId];
+                return (
+                  <div key={exId} className="card">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem' }}>
+                      <div>
+                        <h3 className="serif" style={{ fontSize: '1.25rem', margin: 0, fontWeight: 500 }}>{ex.name_es}</h3>
+                        <div style={{ fontSize: '0.85rem', color: 'var(--charcoal-soft)', fontStyle: 'italic' }}>{ex.name_en}</div>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--charcoal-soft)', marginTop: '0.2rem' }}>
+                          <strong style={{ color: 'var(--charcoal)' }}>Musculos:</strong> {ex.muscle}
+                        </div>
+                      </div>
+                      {ex.musclewiki && (
+                        <a href={ex.musclewiki} target="_blank" rel="noreferrer" className="btn-ghost" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', textDecoration: 'none', color: 'var(--charcoal)' }}>
+                          MuscleWiki <Icon.ExternalLink size={11} />
+                        </a>
+                      )}
+                    </div>
+                    <div style={{ marginTop: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', letterSpacing: '0.15em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: '0.4rem' }}>Progresion por fase</div>
+                      <div style={{ overflowX: 'auto' }}>
+                        <table style={{ width: '100%', fontSize: '0.8rem', borderCollapse: 'collapse' }}>
+                          <thead>
+                            <tr style={{ borderBottom: '1px solid var(--divider)', color: 'var(--charcoal-soft)', fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                              <th style={{ padding: '0.4rem 0.3rem', textAlign: 'left' }}>Fase</th>
+                              <th style={{ textAlign: 'left' }}>Series x Reps</th>
+                              <th style={{ textAlign: 'left' }}>Peso</th>
+                              <th style={{ textAlign: 'left' }}>Descanso</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {[1, 2, 3, 4].map(p => {
+                              const pr = ex.phases[p];
+                              const isCurrent = p === phase;
+                              return (
+                                <tr key={p} style={{ borderBottom: '1px solid var(--divider)', background: isCurrent ? 'rgba(176, 141, 78, 0.06)' : 'transparent', fontWeight: isCurrent ? 600 : 400 }}>
+                                  <td style={{ padding: '0.4rem 0.3rem' }}>{p}</td>
+                                  <td>{pr.sets} x {pr.reps}</td>
+                                  <td>{pr.weight}</td>
+                                  <td>{pr.rest}</td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    <div style={{ marginTop: '1rem', padding: '0.75rem', background: 'var(--cream)', borderLeft: '2px solid var(--sage)', fontSize: '0.83rem' }}>
+                      <div style={{ fontSize: '0.65rem', letterSpacing: '0.15em', color: 'var(--sage-dark)', textTransform: 'uppercase', marginBottom: '0.2rem' }}>Clave tecnica</div>
+                      {ex.cues}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* COMIDA */}
+        {activeTab === 'comida' && (
+          <div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.25em', color: 'var(--gold)', textTransform: 'uppercase' }}>Nutricion estructural</div>
+              <h2 className="serif" style={{ fontSize: '2rem', margin: '0.25rem 0 0.5rem', fontWeight: 500 }}>Comida</h2>
+              <div className="serif" style={{ fontStyle: 'italic', color: 'var(--charcoal-soft)' }}>7 ventanas, 175g de proteina, ayuno 14-16h</div>
+            </div>
+            <div className="card" style={{ marginBottom: '1.5rem' }}>
+              <h3 className="serif" style={{ fontSize: '1.2rem', margin: '0 0 1rem', fontWeight: 500 }}>Cronograma diario</h3>
+              {NUTRITION.map((n, i) => (
+                <div key={i} style={{ padding: '0.85rem 0', borderBottom: i < NUTRITION.length - 1 ? '1px solid var(--divider)' : 'none' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem', marginBottom: '0.2rem' }}>
+                    <strong>{n.meal}</strong>
+                    <span className="pill pill-outline" style={{ fontSize: '0.65rem' }}>{n.time}</span>
+                  </div>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--charcoal-soft)', lineHeight: 1.5 }}>{n.detail}</div>
+                </div>
+              ))}
+            </div>
+            <div className="card">
+              <h3 className="serif" style={{ fontSize: '1.2rem', margin: '0 0 1rem', fontWeight: 500 }}>Reglas no negociables</h3>
+              {NUTRITION_RULES.map((r, i) => (
+                <div key={i} style={{ padding: '0.7rem 0', borderBottom: i < NUTRITION_RULES.length - 1 ? '1px solid var(--divider)' : 'none' }}>
+                  <div style={{ fontWeight: 600, fontSize: '0.95rem' }}>· {r.rule}</div>
+                  <div style={{ fontSize: '0.83rem', color: 'var(--charcoal-soft)', marginTop: '0.2rem', paddingLeft: '0.8rem' }}>{r.detail}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* SUPLEMENTOS */}
+        {activeTab === 'suplementos' && (
+          <div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.25em', color: 'var(--gold)', textTransform: 'uppercase' }}>Protocolo de suplementacion</div>
+              <h2 className="serif" style={{ fontSize: '2rem', margin: '0.25rem 0 0.5rem', fontWeight: 500 }}>Suplementos</h2>
+            </div>
+            <div className="card" style={{ marginBottom: '1.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                <h3 className="serif" style={{ fontSize: '1.2rem', margin: 0, fontWeight: 500 }}>Stack activo</h3>
+                <span className="pill pill-sage">7 items</span>
+              </div>
+              {SUPPLEMENTS_CORE.map((s, i) => (
+                <div key={i} style={{ padding: '0.85rem 0', borderBottom: i < SUPPLEMENTS_CORE.length - 1 ? '1px solid var(--divider)' : 'none' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.3rem' }}>
+                    <strong>{s.name}</strong>
+                    <span style={{ fontSize: '0.75rem', color: 'var(--gold)' }}>{s.dose}</span>
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--charcoal-soft)', marginBottom: '0.2rem' }}><strong>Cuando:</strong> {s.timing}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--charcoal-soft)' }}><strong>Marca:</strong> {s.brand} · <strong>Donde:</strong> {s.source}</div>
+                </div>
+              ))}
+            </div>
+            <div className="card-accent">
+              <h3 className="serif" style={{ fontSize: '1.1rem', margin: '0 0 0.5rem', fontWeight: 500 }}>Pendientes — esperan examenes</h3>
+              {SUPPLEMENTS_PENDING.map((s, i) => (
+                <div key={i} style={{ padding: '0.5rem 0', fontSize: '0.85rem' }}>
+                  <strong>· {s.name}</strong> <span style={{ color: 'var(--charcoal-soft)' }}>— {s.reason}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* EXAMENES */}
+        {activeTab === 'examenes' && (
+          <div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.25em', color: 'var(--gold)', textTransform: 'uppercase' }}>Panel super ager · personalizado</div>
+              <h2 className="serif" style={{ fontSize: '2rem', margin: '0.25rem 0 0.5rem', fontWeight: 500 }}>Examenes</h2>
+            </div>
+
+            {Object.entries(LAB_PANEL).map(([tierKey, tier]) => (
+              <div key={tierKey} className="card" style={{ marginBottom: '1.5rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  <div>
+                    <h3 className="serif" style={{ fontSize: '1.3rem', margin: 0, fontWeight: 500 }}>{tier.label}</h3>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--charcoal-soft)', fontStyle: 'italic' }}>{tier.when}</div>
+                  </div>
+                  <span className={`pill ${tierKey === 'tier1' ? 'pill-rust' : tierKey === 'tier2' ? 'pill-gold' : 'pill-outline'}`}>{tier.cost}</span>
+                </div>
+                <div className="super-divider" style={{ margin: '0.75rem 0' }} />
+                {tier.sections.map((sec, sIdx) => (
+                  <div key={sIdx} style={{ marginBottom: '1.25rem' }}>
+                    <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: '0.5rem' }}>{sec.category}</div>
+                    {sec.markers.map((m, mIdx) => {
+                      const key = `${tierKey}_${sIdx}_${mIdx}`;
+                      return (
+                        <div key={mIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', padding: '0.5rem 0', borderBottom: '1px solid var(--divider)', cursor: 'pointer' }} onClick={() => toggleMarker(key)}>
+                          <div className={`checkbox ${labMarkers[key] ? 'checked' : ''}`}>
+                            {labMarkers[key] && <Icon.Check size={14} color="white" />}
+                          </div>
+                          <div style={{ flex: 1 }}>
+                            <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>{m.name}</div>
+                            <div style={{ fontSize: '0.78rem', color: 'var(--charcoal-soft)', marginTop: '0.1rem', lineHeight: 1.45 }}>{m.why}</div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            ))}
+
+            <div className="card" style={{ marginBottom: '1.5rem' }}>
+              <h3 className="serif" style={{ fontSize: '1.3rem', margin: '0 0 1rem', fontWeight: 500 }}>Imagen diagnostica</h3>
+              {IMAGING_TESTS.map((d, i) => (
+                <div key={i} style={{ padding: '1rem 0', borderBottom: i < IMAGING_TESTS.length - 1 ? '1px solid var(--divider)' : 'none' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.3rem', flexWrap: 'wrap' }}>
+                        <strong>{d.name}</strong>
+                        <span className={`pill ${d.priority === 'ALTA' ? 'pill-rust' : d.priority === 'MEDIA' ? 'pill-gold' : 'pill-outline'}`} style={{ fontSize: '0.6rem' }}>{d.priority}</span>
+                      </div>
+                      <div style={{ fontSize: '0.83rem', color: 'var(--charcoal-soft)', lineHeight: 1.55 }}>
+                        <div><strong>Para que:</strong> {d.purpose}</div>
+                        <div><strong>Donde:</strong> {d.where}</div>
+                        <div><strong>Cuando:</strong> {d.when}</div>
+                        <div><strong>Costo:</strong> {d.cost}</div>
+                        <div style={{ marginTop: '0.3rem' }}><strong>Accion:</strong> {d.action}</div>
+                      </div>
+                    </div>
+                    <div className={`checkbox ${diagnosticsState[i] ? 'checked' : ''}`} onClick={() => toggleImaging(i)}>
+                      {diagnosticsState[i] && <Icon.Check size={14} color="white" />}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="card">
+              <h3 className="serif" style={{ fontSize: '1.3rem', margin: '0 0 1rem', fontWeight: 500 }}>Proveedores en Bogota</h3>
+              {LAB_PROVIDERS.map((p, i) => (
+                <div key={i} style={{ padding: '0.85rem 0', borderBottom: i < LAB_PROVIDERS.length - 1 ? '1px solid var(--divider)' : 'none' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.3rem' }}>
+                    <strong>{p.name}</strong>
+                    <span style={{ fontSize: '0.78rem', color: 'var(--gold)' }}>{p.url}</span>
+                  </div>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--charcoal-soft)' }}>{p.best}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* MEDIDAS */}
+        {activeTab === 'medidas' && (
+          <div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.25em', color: 'var(--gold)', textTransform: 'uppercase' }}>Antropometria</div>
+              <h2 className="serif" style={{ fontSize: '2rem', margin: '0.25rem 0 0.5rem', fontWeight: 500 }}>Medidas</h2>
+              <div className="serif" style={{ fontStyle: 'italic', color: 'var(--charcoal-soft)' }}>Cinta metrica, manana en ayunas, mismo dia de la semana.</div>
+            </div>
+            <MeasureForm onSave={addMeasurement} />
+            {measuresState.length > 0 && (
+              <div className="card" style={{ marginTop: '1.5rem' }}>
+                <h3 className="serif" style={{ fontSize: '1.2rem', margin: '0 0 1rem', fontWeight: 500 }}>Historial</h3>
+                <div style={{ overflowX: 'auto' }}>
+                  <table style={{ width: '100%', fontSize: '0.85rem', borderCollapse: 'collapse' }}>
+                    <thead>
+                      <tr style={{ borderBottom: '1px solid var(--divider)', textAlign: 'left', color: 'var(--charcoal-soft)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                        <th style={{ padding: '0.5rem 0.3rem' }}>Fecha</th><th>Peso</th><th>Cintura</th><th>Cadera</th><th>Muslo</th><th>Brazo</th><th>Pecho</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {measuresState.slice().reverse().map((m, i) => (
+                        <tr key={i} style={{ borderBottom: '1px solid var(--divider)' }}>
+                          <td style={{ padding: '0.5rem 0.3rem' }}>{new Date(m.date).toLocaleDateString('es-CO', { day: '2-digit', month: 'short' })}</td>
+                          <td>{m.peso || '—'}</td><td>{m.cintura || '—'}</td><td>{m.cadera || '—'}</td><td>{m.muslo || '—'}</td><td>{m.brazo || '—'}</td><td>{m.pecho || '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+      </main>
+
+      <footer style={{ background: 'var(--charcoal)', color: 'var(--cream)', padding: '1.5rem 1.25rem', textAlign: 'center' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto', fontSize: '0.75rem', opacity: 0.7 }}>
+          <div className="serif" style={{ fontStyle: 'italic', marginBottom: '0.4rem' }}>
+            "El que se levanta cada manana con un proposito claro envejece despacio."
+          </div>
+          <div style={{ letterSpacing: '0.2em', fontSize: '0.65rem', color: 'var(--gold)' }}>
+            SUPER AGER · {VERSION} · CHIA, COLOMBIA · 2026
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function MeasureForm({ onSave }) {
+  const [form, setForm] = useState({ peso: '', cintura: '', cadera: '', muslo: '', brazo: '', pecho: '' });
+  const handleSubmit = () => {
+    if (Object.values(form).every(v => !v)) return;
+    onSave(form);
+    setForm({ peso: '', cintura: '', cadera: '', muslo: '', brazo: '', pecho: '' });
+  };
+  const fields = [
+    { key: 'peso', label: 'Peso (kg)' },
+    { key: 'cintura', label: 'Cintura (cm)' },
+    { key: 'cadera', label: 'Cadera (cm)' },
+    { key: 'muslo', label: 'Muslo derecho (cm)' },
+    { key: 'brazo', label: 'Brazo derecho (cm)' },
+    { key: 'pecho', label: 'Pecho (cm)' },
+  ];
+  return (
+    <div className="card">
+      <h3 className="serif" style={{ fontSize: '1.2rem', margin: '0 0 1rem', fontWeight: 500 }}>Nueva medida</h3>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem' }}>
+        {fields.map(f => (
+          <div key={f.key}>
+            <label style={{ fontSize: '0.7rem', letterSpacing: '0.1em', color: 'var(--charcoal-soft)', textTransform: 'uppercase', display: 'block', marginBottom: '0.2rem' }}>{f.label}</label>
+            <input className="input" type="text" inputMode="decimal" value={form[f.key]} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })} placeholder="—" />
+          </div>
+        ))}
+      </div>
+      <button className="btn-primary" onClick={handleSubmit} style={{ marginTop: '1rem' }}>Guardar medida</button>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
